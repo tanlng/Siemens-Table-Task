@@ -1,0 +1,102 @@
+.app-shell {
+  min-height: 100vh;
+  padding: 18px 20px 24px;
+  background: #f3f3f3;
+}
+
+.editor-shell {
+  width: 100%;
+}
+
+.editor-toolbar {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 4px;
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.toolbar-button {
+  border: 1px solid #bcbcbc;
+  border-radius: 2px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 400;
+  cursor: pointer;
+  background: linear-gradient(180deg, #fbfbfb 0%, #e6e6e6 100%);
+  color: #1f1f1f;
+}
+
+.toolbar-button:active {
+  background: linear-gradient(180deg, #e1e1e1 0%, #f6f6f6 100%);
+}
+
+.toolbar-button--primary {
+  border-color: #a9a9a9;
+}
+
+.toolbar-button--danger {
+  border-color: #a9a9a9;
+}
+
+.table-panel {
+  position: relative;
+  border: 1px solid #b7b7b7;
+  background: #ffffff;
+}
+
+.variable-grid {
+  width: 100%;
+}
+
+.variable-grid .ag-root-wrapper {
+  border: 0;
+}
+
+.variable-grid .ag-header {
+  border-bottom: 1px solid #d6d6d6;
+}
+
+.variable-grid .ag-header-cell,
+.variable-grid .ag-cell {
+  border-right: 1px solid #d6d6d6;
+}
+
+.variable-grid .ag-row .ag-cell:last-child,
+.variable-grid .ag-header-row .ag-header-cell:last-child {
+  border-right: 0;
+}
+
+.variable-grid .ag-cell {
+  line-height: 26px;
+}
+
+.table-empty {
+  padding: 8px 6px !important;
+  text-align: center !important;
+  color: #7d7d7d;
+  font-size: 12px;
+}
+
+.table-row--selected {
+  background: #d9e9fb !important;
+}
+
+@media (max-width: 768px) {
+  .app-shell {
+    padding: 12px;
+  }
+
+  .editor-toolbar {
+    justify-content: stretch;
+  }
+
+  .toolbar-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+}
