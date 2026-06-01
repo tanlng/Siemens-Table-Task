@@ -4,12 +4,29 @@ React + TypeScript implementation of a simplified Siemens TIA Portal inspired va
 
 ## Run Locally
 
+Recommended environment:
+
+- Node.js `22+`
+- Verified locally with Node.js `v24.16.0`
+
 ```bash
 npm install
 npm run dev
 ```
 
 Open the local address printed by Vite.
+
+If the default npm registry is slow in your network environment, you may optionally switch to a mirror before installing dependencies:
+
+```bash
+npm config set registry https://registry.npmmirror.com
+```
+
+You can restore the default registry later with:
+
+```bash
+npm config set registry https://registry.npmjs.org
+```
 
 ## Scripts
 
