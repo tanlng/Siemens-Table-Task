@@ -19,10 +19,6 @@ npm run lint
 npm run test
 ```
 
-## Delivery
-
-Submit the project through GitHub or another code management platform. Do not include `node_modules`; dependencies can be restored with `npm install`.
-
 ## Requirement Notes
 
 - The page starts with an empty table. The story card rows are examples only.
