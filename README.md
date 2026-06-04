@@ -69,14 +69,21 @@ npm run test
 src/
   components/
     VariableTable.tsx
-    VariableTable.validation.ts
     VariableTableEditor.tsx
-  domain/
-    variableTable.ts
   features/
     variable-table/
+      domain/
+        variableTable.ts
+        variableTable.test.ts
+      adapters/
+        ag-grid/
+          createVariableTableColumnDefs.ts
+          variableTableValidation.ts
       hooks/
         useVariableTableEditor.ts
+  views/
+    variable-table/
+      VariableTableEditorView.tsx
   types/
     variable.ts
   App.tsx

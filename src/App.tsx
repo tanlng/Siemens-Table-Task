@@ -1,10 +1,10 @@
 import './App.css'
-import { VariableTableEditor } from './components/VariableTableEditor'
+import { VariableTableEditorView } from './views/variable-table/VariableTableEditorView'
 
 function App() {
   return (
     <main className="app-shell">
-      <VariableTableEditor />
+      <VariableTableEditorView />
     </main>
   )
 }

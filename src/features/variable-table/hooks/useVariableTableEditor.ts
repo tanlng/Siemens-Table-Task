@@ -2,7 +2,7 @@ import { useState } from 'react'
 import {
   createEmptyRow,
   getDefaultValueByType,
-} from '../../../domain/variableTable'
+} from '../domain/variableTable'
 import type { DataType, EditableField, VariableRow } from '../../../types/variable'
 
 export interface VariableTableEditorState {

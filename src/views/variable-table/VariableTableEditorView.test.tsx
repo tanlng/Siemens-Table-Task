@@ -1,6 +1,6 @@
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { VariableTableEditor } from './VariableTableEditor'
+import { VariableTableEditorView } from './VariableTableEditorView'
 
 async function addRow(user: ReturnType<typeof userEvent.setup>) {
   await user.click(screen.getByRole('button', { name: 'Add Row' }))
@@ -26,9 +26,9 @@ async function waitForHeaders() {
   })
 }
 
-describe('VariableTableEditor', () => {
+describe('VariableTableEditorView', () => {
   it('AC1: shows an empty table with fixed columns and actions on load', async () => {
-    render(<VariableTableEditor />)
+    render(<VariableTableEditorView />)
 
     expect(screen.getByText('No variables')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Add Row' })).toBeInTheDocument()
@@ -46,7 +46,7 @@ describe('VariableTableEditor', () => {
 
   it('AC2: adds a blank row to the end of the table', async () => {
     const user = userEvent.setup()
-    render(<VariableTableEditor />)
+    render(<VariableTableEditorView />)
 
     await addRow(user)
 
@@ -55,7 +55,7 @@ describe('VariableTableEditor', () => {
 
   it('AC3: deletes the selected row and recalculates indexes', async () => {
     const user = userEvent.setup()
-    render(<VariableTableEditor />)
+    render(<VariableTableEditorView />)
 
     await addRow(user)
     await addRow(user)
@@ -71,7 +71,7 @@ describe('VariableTableEditor', () => {
 
   it('AC5: resets default value when switching data type', async () => {
     const user = userEvent.setup()
-    render(<VariableTableEditor />)
+    render(<VariableTableEditorView />)
 
     await addRow(user)
 
@@ -82,7 +82,7 @@ describe('VariableTableEditor', () => {
 
   it('AC6: edits BOOL default values through text validation', async () => {
     const user = userEvent.setup()
-    render(<VariableTableEditor />)
+    render(<VariableTableEditorView />)
 
     await addRow(user)
 
@@ -90,5 +90,4 @@ describe('VariableTableEditor', () => {
     await user.click(dataTypeCell)
     expect(dataTypeCell).toBeInTheDocument()
   })
-
 })

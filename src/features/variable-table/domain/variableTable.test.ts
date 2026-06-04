@@ -5,7 +5,7 @@ import {
   validateIntDefaultValue,
   validateName,
 } from './variableTable'
-import type { VariableRow } from '../types/variable'
+import type { VariableRow } from '../../../types/variable'
 
 function createRow(overrides: Partial<VariableRow> = {}): VariableRow {
   return {

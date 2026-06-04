@@ -1,33 +1,21 @@
-import { useVariableTableEditor } from '../features/variable-table/hooks/useVariableTableEditor'
-import { VariableTable } from './VariableTable'
+import type { ReactNode } from 'react'
 
-export function VariableTableEditor() {
-  const { state, actions } = useVariableTableEditor()
+interface VariableTableEditorProps {
+  toolbar: ReactNode
+  children: ReactNode
+}
 
+export function VariableTableEditor({
+  toolbar,
+  children,
+}: VariableTableEditorProps) {
   return (
     <section className="editor-shell">
       <div className="editor-toolbar">
-        <div className="toolbar-actions">
-          <button type="button" className="toolbar-button toolbar-button--primary" onClick={actions.addRow}>
-            Add Row
-          </button>
-          <button
-            type="button"
-            className="toolbar-button toolbar-button--danger"
-            onClick={actions.deleteRow}
-          >
-            Delete Row
-          </button>
-        </div>
+        <div className="toolbar-actions">{toolbar}</div>
       </div>
 
-      <VariableTable
-        rows={state.rows}
-        selectedRowId={state.selectedRowId}
-        onSelectRow={actions.selectRow}
-        onChangeDataType={actions.changeDataType}
-        onUpdateField={actions.updateField}
-      />
+      {children}
     </section>
   )
 }

@@ -1,4 +1,4 @@
-import type { CommitResult, DataType, VariableRow } from '../types/variable'
+import type { CommitResult, DataType, VariableRow } from '../../../types/variable'
 
 const INT_MIN = -2147483648
 const INT_MAX = 2147483647

@@ -1,10 +1,11 @@
 import { render, screen, waitFor, within } from '@testing-library/react'
+import type { ColDef } from 'ag-grid-community'
 import type { IErrorValidationParams } from 'ag-grid-community'
 import { VariableTable } from './VariableTable'
 import {
   getDefaultValueValidationErrors,
   getNameValidationErrors,
-} from './VariableTable.validation'
+} from '../features/variable-table/adapters/ag-grid/variableTableValidation'
 import type { VariableRow } from '../types/variable'
 
 function createRow(overrides: Partial<VariableRow> = {}): VariableRow {
@@ -19,13 +20,17 @@ function createRow(overrides: Partial<VariableRow> = {}): VariableRow {
 }
 
 function renderTable(rows: VariableRow[]) {
+  const columnDefs: ColDef<VariableRow>[] = [
+    { headerName: 'Name', field: 'name' },
+    { headerName: 'Default Value', field: 'defaultValue' },
+  ]
+
   render(
     <VariableTable
+      columnDefs={columnDefs}
       rows={rows}
       selectedRowId={rows[0]?.id ?? null}
       onSelectRow={() => {}}
-      onChangeDataType={() => {}}
-      onUpdateField={() => {}}
     />,
   )
 }

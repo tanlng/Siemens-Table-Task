@@ -2,8 +2,8 @@ import type { IErrorValidationParams } from 'ag-grid-community'
 import {
   validateDefaultValue,
   validateName,
-} from '../domain/variableTable'
-import type { VariableRow } from '../types/variable'
+} from '../../domain/variableTable'
+import type { VariableRow } from '../../../../types/variable'
 
 export function getNameValidationErrors(
   rows: VariableRow[],
