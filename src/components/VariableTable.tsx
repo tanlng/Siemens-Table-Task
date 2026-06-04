@@ -15,6 +15,7 @@ import {
   getNameValidationErrors,
 } from './VariableTable.validation'
 import {
+  preprocessValidationResult,
   validateDefaultValue,
   validateName,
 } from '../domain/variableTable'
@@ -82,6 +83,7 @@ export function VariableTable({
           }
 
           const result = validateName(rows, String(params.newValue ?? ''), params.data.id)
+          preprocessValidationResult(rows, String(params.newValue ?? ''), result);
           if (result.ok && result.value !== undefined) {
             onUpdateField(params.data.id, 'name', result.value)
             return true

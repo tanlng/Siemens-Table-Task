@@ -47,18 +47,44 @@ export function validateName(
     }
   }
 
-  if (!isNameUnique(rows, trimmed, currentRowId)) {
-    return {
-      ok: false,
-      message: 'Name already exists',
-    }
-  }
+  // if (!isNameUnique(rows, trimmed, currentRowId)) {
+  //   return {
+  //     ok: false,
+  //     message: 'Name already exists',
+  //   }
+  // }
 
   return {
     ok: true,
     value: trimmed,
   }
 }
+
+export function preprocessValidationResult(
+  rows: VariableRow[],
+  candidate: string,
+  result: CommitResult,
+) {
+  const trimmed = candidate.trim();
+  const newName = getNameUnique(rows, trimmed);
+  result.value = newName;
+}
+
+export function getNameUnique(
+  rows: VariableRow[],
+  trimmed: string,
+)
+{
+  for(let i = 0; i < 1000; i++) {
+    if (!isNameUnique(rows, trimmed, '')) {
+      trimmed = `${trimmed}_${i}`;
+    }
+    else {
+      return trimmed;
+    }
+  }
+}
+
 
 export function validateBoolDefaultValue(candidate: string): CommitResult {
   const normalized = candidate.trim().toUpperCase()
